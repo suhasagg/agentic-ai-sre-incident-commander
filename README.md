@@ -2569,3 +2569,83 @@ Independent proposed adaptations; no claim of live Microsoft integration, intern
 **Expected outputs, failure handling and validation:** No measured Azure SRE SLA or actual infrastructure changes.
 
 References: [Azure AI Search](https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search) · [Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/overview) · [Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview).
+
+## Netflix engineering — repository-specific visual gallery
+
+**Streaming incident command and safe operational response.** Reuse documented alert intake, triage, runbook RAG, evidence graph, Java MCP action plane, approval and postcondition verification; verify implementation gaps before deployment.
+
+Independent proposed adaptations inspired by public engineering writing; no private Netflix access, deployed integration, certification or measured results. Examples use fictional or appropriately licensed data.
+
+### 01. Streaming QoE incident intake
+
+![agentic-ai-sre-incident-commander: Streaming QoE incident intake](docs/graphics/netflix/01-streaming-qoe-incident-intake.svg)
+
+**Concept and step-by-step architecture:** Normalize region, device family, metric and threshold, correlate duplicate alerts by time/resource and open scoped incident. Severity must reflect observed evidence and coverage.
+
+**Diagram reading guide:** Synthetic QoE alert → Validate and deduplicate; Validate and deduplicate → Incident state; Incident state → Severity triage; Severity triage → Investigation task. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Extend documented ingestion schema with fictional playback startup and failure metrics; add authenticated source and deduplication key.
+
+**Expected outputs, failure handling and validation:** Test forged alert, repeated incident and delayed telemetry; no real Netflix operational feeds.
+
+### 02. Incident evidence collection
+
+![agentic-ai-sre-incident-commander: Incident evidence collection](docs/graphics/netflix/02-incident-evidence-collection.svg)
+
+**Concept and step-by-step architecture:** Gather independent evidence under shared deadline, verify time and scope, join required results and cite known runbook revision before ranking causes.
+
+**Diagram reading guide:** Pinned incident → Client quality metrics; Pinned incident → Service traces; Pinned incident → Runbook retrieval; Client quality metrics → Evidence bundle; Service traces → Evidence bundle; Runbook retrieval → Evidence bundle. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse investigation and telemetry/RAG boundaries; add mocked QoE adapter and synthetic streaming runbooks, preserve source provenance.
+
+**Expected outputs, failure handling and validation:** Missing evidence cannot be replaced by model guesses; stop or qualify diagnosis.
+
+### 03. Operational mitigation contract
+
+![agentic-ai-sre-incident-commander: Operational mitigation contract](docs/graphics/netflix/03-operational-mitigation-contract.svg)
+
+**Concept and step-by-step architecture:** Produce exact target and intended effect, specify expected recovery and compensation criteria, authorize independently before any possible execution.
+
+**Diagram reading guide:** Cited hypothesis → Typed mitigation; Typed mitigation → Risk and blast radius; Risk and blast radius → Independent approval; Independent approval → MCP proposal. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse documented Java MCP action plane, risk model and approval; implement separate test-environment streaming service capability only if supported.
+
+**Expected outputs, failure handling and validation:** No live traffic or production change; missing scope/approval blocks.
+
+### 04. Playback recovery verification
+
+![agentic-ai-sre-incident-commander: Playback recovery verification](docs/graphics/netflix/04-playback-recovery-verification.svg)
+
+**Concept and step-by-step architecture:** Record action before execution, compare postcondition evidence over configured window and check for degradation elsewhere; distinguish action success from recovery.
+
+**Diagram reading guide:** Approved test action → Persist dispatch ID; Persist dispatch ID → Observe startup metric; Persist dispatch ID → Observe error budget; Observe startup metric → Recovery verdict; Observe error budget → Recovery verdict. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse action state machine and verification; add synthetic QoE postcondition and baseline comparison contracts.
+
+**Expected outputs, failure handling and validation:** Timeout or missing telemetry yields unknown, not success; no blind retry.
+
+### 05. Incident compensation review
+
+![agentic-ai-sre-incident-commander: Incident compensation review](docs/graphics/netflix/05-incident-compensation-review.svg)
+
+**Concept and step-by-step architecture:** Reconcile current effect status before proposing compensation; verify independent authorization and actual postcondition after any test effect.
+
+**Diagram reading guide:** Failed recovery check → Read current state; Read current state → Proposed compensation; Proposed compensation → New approval; New approval → Verify result. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse compensation and ambiguous failure architecture; define safe inverse operations only for known test resources.
+
+**Expected outputs, failure handling and validation:** Do not undo unknown effect automatically; record unresolved incident.
+
+### 06. Operational game-day evaluation
+
+![agentic-ai-sre-incident-commander: Operational game-day evaluation](docs/graphics/netflix/06-operational-game-day-evaluation.svg)
+
+**Concept and step-by-step architecture:** Replay known service faults, evaluate detection time, hypothesis quality, safe refusal and observed effects independently; predefine acceptance criteria.
+
+**Diagram reading guide:** Synthetic fault → Detection and triage; Synthetic fault → Evidence quality; Synthetic fault → Approval and effect checks; Detection and triage → Game-day report; Evidence quality → Game-day report; Approval and effect checks → Game-day report. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Extend documented test plan with scripted region faults, delayed telemetry and mock action plane; no Netflix chaos infrastructure connection.
+
+**Expected outputs, failure handling and validation:** No production SLO claim; report actual test results only.
+
+Public inspiration: [Netflix Technology Blog](https://netflixtechblog.com/from-silos-to-service-topology-why-netflix-built-a-real-time-service-map-0165ba13a7bc). The diagrams are independent application proposals, not a reproduction of Netflix's architecture.
