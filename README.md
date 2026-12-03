@@ -2489,3 +2489,83 @@ A credible autonomous incident commander is built around these rules:
 The defining principle is simple:
 
 > **The AI is an incident-response reasoning component. It is not the production control authority.**
+
+## Microsoft / Azure engineering — repository-specific visual gallery
+
+**Azure/AKS incident commander and governed remediation.** Reuse documented incident lifecycle, triage, evidence graph, runbook RAG, Java MCP action plane, verification, rollback and approval architecture. Actual Azure actions require explicit adapters.
+
+Independent proposed adaptations; no claim of live Microsoft integration, internal architecture, certification or measured results.
+
+### 01. Azure Monitor incident intake
+
+![agentic-ai-sre-incident-commander: Azure Monitor incident intake](docs/graphics/microsoft-azure/01-azure-monitor-incident-intake.svg)
+
+**Concept and step-by-step workflow:** Verify authorized alert source, normalize resource ID/time/severity, deduplicate repeated alerts and open or correlate incident before triage.
+
+**Diagram reading guide:** Monitor alert → Normalize and deduplicate; Normalize and deduplicate → Incident state; Incident state → Triage agent; Triage agent → Investigation tasks. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Add Azure Monitor alert receiver and source mapping to current incident intake; preserve existing Kubernetes and telemetry contracts.
+
+**Expected outputs, failure handling and validation:** Reject forged alert and duplicate incident; test late and conflicting signals.
+
+### 02. AKS evidence fan-out
+
+![agentic-ai-sre-incident-commander: AKS evidence fan-out](docs/graphics/microsoft-azure/02-aks-evidence-fan-out.svg)
+
+**Concept and step-by-step workflow:** Query permitted resource metrics, logs/traces and versioned runbook independently, join evidence and rank candidate causes with contradictions.
+
+**Diagram reading guide:** Pinned incident → Metrics query; Pinned incident → Log and trace query; Pinned incident → Runbook retrieval; Metrics query → Ranked hypotheses; Log and trace query → Ranked hypotheses; Runbook retrieval → Ranked hypotheses. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse investigation and runbook RAG; add read-only Azure Monitor/Log Analytics query adapters and AKS resource inventory.
+
+**Expected outputs, failure handling and validation:** Time window and resource scope validated; missing data yields inconclusive hypothesis.
+
+### 03. Remediation plan and risk
+
+![agentic-ai-sre-incident-commander: Remediation plan and risk](docs/graphics/microsoft-azure/03-remediation-plan-and-risk.svg)
+
+**Concept and step-by-step workflow:** Translate hypothesis into typed action with target, expected effect and rollback/verification conditions. Evaluate blast radius and request approval.
+
+**Diagram reading guide:** Cited hypothesis → Proposed AKS action; Proposed AKS action → Blast radius check; Blast radius check → Risk policy; Risk policy → Human approval. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse remediation planner and Java MCP action contract; add approved Azure/AKS action adapter separately and narrow workload identity.
+
+**Expected outputs, failure handling and validation:** No action if evidence insufficient or policy denies; exact payload required.
+
+### 04. Idempotent action and verification
+
+![agentic-ai-sre-incident-commander: Idempotent action and verification](docs/graphics/microsoft-azure/04-idempotent-action-and-verification.svg)
+
+**Concept and step-by-step workflow:** Persist operation digest before dispatch, verify target state after action and reconcile ambiguous timeout. Escalate if postcondition fails.
+
+**Diagram reading guide:** Approved action → Dispatch ledger; Dispatch ledger → Execute once; Execute once → Read postcondition; Read postcondition → Complete or escalate. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse idempotency and execution state machine; introduce Azure operation IDs and resource state readback for each supported action.
+
+**Expected outputs, failure handling and validation:** Crash after dispatch cannot blindly repeat action; no automatic destructive rollback.
+
+### 05. Recovery and compensation review
+
+![agentic-ai-sre-incident-commander: Recovery and compensation review](docs/graphics/microsoft-azure/05-recovery-and-compensation-review.svg)
+
+**Concept and step-by-step workflow:** Distinguish failed remediation from incomplete telemetry. Propose compensation based on current state and independently authorize any new effect.
+
+**Diagram reading guide:** Failed postcondition → Observe current state; Observe current state → Proposed compensation; Proposed compensation → Reauthorize; Reauthorize → Verify recovered state. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse rollback/compensation boundary; map AKS-specific recovery actions only after runbook and permissions validated.
+
+**Expected outputs, failure handling and validation:** No rollback without current evidence and approval; preserve original incident audit.
+
+### 06. Incident command regression
+
+![agentic-ai-sre-incident-commander: Incident command regression](docs/graphics/microsoft-azure/06-incident-command-regression.svg)
+
+**Concept and step-by-step workflow:** Replay synthetic incidents with delayed telemetry and uncertain action outcomes, assess hypothesis quality, refusal and postcondition checks separately.
+
+**Diagram reading guide:** Synthetic outage → Root cause recall; Synthetic outage → Approval integrity; Synthetic outage → Recovery behavior; Root cause recall → Audit review; Approval integrity → Audit review; Recovery behavior → Audit review. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Extend existing test plan with mock Azure Monitor and AKS resources; verify redacted OpenTelemetry export.
+
+**Expected outputs, failure handling and validation:** No measured Azure SRE SLA or actual infrastructure changes.
+
+References: [Azure AI Search](https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search) · [Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/overview) · [Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview).
